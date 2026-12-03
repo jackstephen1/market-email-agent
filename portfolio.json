@@ -29,6 +29,16 @@
       "bias": "Bullish",
       "thesis": "GOOGL exploded 7.35% today showing massive relative strength vs SPY (+6.72% outperformance). This kind of single-day breakout in a mega-cap often sees 3-5 day follow-through. The stock is leading the QQQ bounce and likely benefiting from AI rotation news. Looking for continuation toward the $318 level on momentum carry, similar to our successful SQQQ trade pattern where we rode strong directional moves for 3 days.",
       "source": "Watchlist + Price Action"
+    },
+    {
+      "ticker": "SQQQ",
+      "entry_date": "2026-12-03",
+      "entry_price": 42.25,
+      "price_target": 47.5,
+      "invalidation_price": 40.0,
+      "bias": "Bullish",
+      "thesis": "SQQQ is our highest conviction prior winner (+23.85% target hit in 3 days). QQQ is weakening with NVDA -3.0% today on subpoena news and GOOGL -2.78% today. The AI rally stall, combined with congressional chip scrutiny and Extreme Fear at 13, sets up another leg of tech selling. Tight stop given our prior -7.85% loss on SQQQ \u2014 disciplined risk management is key.",
+      "source": "Watchlist + Prior Win Pattern"
     }
   ],
   "closed_trades": [

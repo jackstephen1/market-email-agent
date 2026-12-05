@@ -1,26 +1,6 @@
 {
   "open_positions": [
     {
-      "ticker": "NVDA",
-      "entry_date": "2026-11-24",
-      "entry_price": 161.0,
-      "price_target": 185.0,
-      "invalidation_price": 148.0,
-      "bias": "Bullish",
-      "thesis": "NVDA's 31.48% single-day surge creates massive momentum that historically carries for multiple sessions. With AI semiconductor leadership confirmed by this move, relative strength vs SPY is extraordinary at +26.77% today. The stock likely has follow-through buying from institutions that missed the initial move, plus short-covering continuation. Similar to our winning SQQQ and UVIX trades that capitalized on momentum continuation over 3 days.",
-      "source": "Top Mover + Sector Leadership (XLK +8.97%)"
-    },
-    {
-      "ticker": "SLV",
-      "entry_date": "2026-11-24",
-      "entry_price": 38.25,
-      "price_target": 42.0,
-      "invalidation_price": 36.5,
-      "bias": "Bullish",
-      "thesis": "SLV gained +5.25% today, rallying alongside risk assets while maintaining its safe-haven bid from Extreme Fear conditions (F&G: 11). Silver benefits from both the industrial demand narrative (AI infrastructure buildout requires massive silver consumption) and monetary hedge positioning with 10Y yields at 4.92%. Previous SLV trade was stopped out on a short-term pullback, but conditions have improved with today's breakout move.",
-      "source": "Watchlist + Macro Theme"
-    },
-    {
       "ticker": "GOOGL",
       "entry_date": "2026-12-01",
       "entry_price": 292.0,
@@ -39,6 +19,16 @@
       "bias": "Bullish",
       "thesis": "SQQQ is our highest conviction prior winner (+23.85% target hit in 3 days). QQQ is weakening with NVDA -3.0% today on subpoena news and GOOGL -2.78% today. The AI rally stall, combined with congressional chip scrutiny and Extreme Fear at 13, sets up another leg of tech selling. Tight stop given our prior -7.85% loss on SQQQ \u2014 disciplined risk management is key.",
       "source": "Watchlist + Prior Win Pattern"
+    },
+    {
+      "ticker": "RGTZ",
+      "entry_date": "2026-12-05",
+      "entry_price": 14.2,
+      "price_target": 17.5,
+      "invalidation_price": 12.9,
+      "bias": "Bullish",
+      "thesis": "RGTZ surged 22.74% today on 5.6x average volume, the highest conviction signal in the scan universe. Despite the broad market selloff, RGTZ outperformed SPY by 24.24% today, showing extreme relative strength. RSI at 39.7 is still below midline, meaning this isn't overbought despite today's move \u2014 there's room to run. The massive volume breakout on a down tape is reminiscent of our prior winning trades where unusual volume preceded multi-day continuation. Price remains well below the 50SMA at $23.22, giving significant technical upside room.",
+      "source": "Top Mover Scan + Volume Signal"
     }
   ],
   "closed_trades": [
@@ -297,10 +287,42 @@
       "exit_date": "2026-12-01",
       "reason": "Stop hit",
       "days_held": 6
+    },
+    {
+      "ticker": "NVDA",
+      "entry_date": "2026-11-24",
+      "entry_price": 161.0,
+      "price_target": 185.0,
+      "invalidation_price": 148.0,
+      "bias": "Bullish",
+      "thesis": "NVDA's 31.48% single-day surge creates massive momentum that historically carries for multiple sessions. With AI semiconductor leadership confirmed by this move, relative strength vs SPY is extraordinary at +26.77% today. The stock likely has follow-through buying from institutions that missed the initial move, plus short-covering continuation. Similar to our winning SQQQ and UVIX trades that capitalized on momentum continuation over 3 days.",
+      "source": "Top Mover + Sector Leadership (XLK +8.97%)",
+      "outcome": "LOSS",
+      "exit_price": 138.81,
+      "pnl_pct": -13.78,
+      "exit_date": "2026-12-05",
+      "reason": "Stop hit",
+      "days_held": 11
+    },
+    {
+      "ticker": "SLV",
+      "entry_date": "2026-11-24",
+      "entry_price": 38.25,
+      "price_target": 42.0,
+      "invalidation_price": 36.5,
+      "bias": "Bullish",
+      "thesis": "SLV gained +5.25% today, rallying alongside risk assets while maintaining its safe-haven bid from Extreme Fear conditions (F&G: 11). Silver benefits from both the industrial demand narrative (AI infrastructure buildout requires massive silver consumption) and monetary hedge positioning with 10Y yields at 4.92%. Previous SLV trade was stopped out on a short-term pullback, but conditions have improved with today's breakout move.",
+      "source": "Watchlist + Macro Theme",
+      "outcome": "WIN",
+      "exit_price": 41.72,
+      "pnl_pct": 9.07,
+      "exit_date": "2026-12-05",
+      "reason": "10-day expiry",
+      "days_held": 11
     }
   ],
-  "total_trades": 16,
-  "wins": 3,
-  "losses": 6,
-  "total_pnl_pct": -17.21
+  "total_trades": 18,
+  "wins": 4,
+  "losses": 7,
+  "total_pnl_pct": -21.92
 }

@@ -29,6 +29,26 @@
       "bias": "Bullish",
       "thesis": "RGTZ surged 22.74% today on 5.6x average volume, the highest conviction signal in the scan universe. Despite the broad market selloff, RGTZ outperformed SPY by 24.24% today, showing extreme relative strength. RSI at 39.7 is still below midline, meaning this isn't overbought despite today's move \u2014 there's room to run. The massive volume breakout on a down tape is reminiscent of our prior winning trades where unusual volume preceded multi-day continuation. Price remains well below the 50SMA at $23.22, giving significant technical upside room.",
       "source": "Top Mover Scan + Volume Signal"
+    },
+    {
+      "ticker": "SLV",
+      "entry_date": "2026-12-06",
+      "entry_price": 41.4,
+      "price_target": 44.5,
+      "invalidation_price": 39.8,
+      "bias": "Bullish",
+      "thesis": "SLV gained 0.46% today while equities sold off hard, showing classic safe-haven relative strength vs SPY outperformance of nearly 2%. This mirrors our prior SLV winning trade (+9.07%). With Extreme Fear at 8, 10Y yields at 5.08% creating stagflation anxiety, and crypto crashing, precious metals are the go-to flight-to-quality trade. Silver benefits from both monetary fear and industrial demand tailwinds.",
+      "source": "Watchlist + Prior winner pattern"
+    },
+    {
+      "ticker": "ATRC",
+      "entry_date": "2026-12-06",
+      "entry_price": 65.0,
+      "price_target": 72.0,
+      "invalidation_price": 60.5,
+      "bias": "Bullish",
+      "thesis": "ATRC surged 23.89% today on 3.6x average volume, the day's top gainer with massive relative strength vs SPY (+25.39%). RSI at 67.6 is elevated but not overbought, with price well above both 50SMA ($57.32) and 200SMA ($40.54) confirming trend strength. In Extreme Fear environments, stocks showing this level of relative strength on huge volume tend to have follow-through momentum over 3-5 days as institutions chase.",
+      "source": "Top Mover scan + unusual volume flag"
     }
   ],
   "closed_trades": [

@@ -49,6 +49,16 @@
       "bias": "Bullish",
       "thesis": "ATRC surged 23.89% today on 3.6x average volume, the day's top gainer with massive relative strength vs SPY (+25.39%). RSI at 67.6 is elevated but not overbought, with price well above both 50SMA ($57.32) and 200SMA ($40.54) confirming trend strength. In Extreme Fear environments, stocks showing this level of relative strength on huge volume tend to have follow-through momentum over 3-5 days as institutions chase.",
       "source": "Top Mover scan + unusual volume flag"
+    },
+    {
+      "ticker": "MSFT",
+      "entry_date": "2026-12-08",
+      "entry_price": 454.0,
+      "price_target": 478.0,
+      "invalidation_price": 442.0,
+      "bias": "Bullish",
+      "thesis": "MSFT gained 1.9% today while QQQ fell 1.57%, showing exceptional relative strength vs SPY of nearly 3%. This mirrors our prior AAPL winning trade pattern \u2014 large-cap quality outperforming during selloffs in Extreme Fear environments. MSFT is acting as a flight-to-quality within tech, and with earnings catalysts from cloud/AI tailwinds, a reversion to its prior range near $478 is realistic over the swing timeframe.",
+      "source": "Watchlist + Relative Strength Analysis"
     }
   ],
   "closed_trades": [

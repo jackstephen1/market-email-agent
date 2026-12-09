@@ -59,6 +59,16 @@
       "bias": "Bullish",
       "thesis": "MSFT gained 1.9% today while QQQ fell 1.57%, showing exceptional relative strength vs SPY of nearly 3%. This mirrors our prior AAPL winning trade pattern \u2014 large-cap quality outperforming during selloffs in Extreme Fear environments. MSFT is acting as a flight-to-quality within tech, and with earnings catalysts from cloud/AI tailwinds, a reversion to its prior range near $478 is realistic over the swing timeframe.",
       "source": "Watchlist + Relative Strength Analysis"
+    },
+    {
+      "ticker": "SENS",
+      "entry_date": "2026-12-09",
+      "entry_price": 11.85,
+      "price_target": 14.5,
+      "invalidation_price": 10.5,
+      "bias": "Bullish",
+      "thesis": "SENS exploded +27.16% today on 2.0x average volume with RSI at 69.1 \u2014 not yet overbought. Trading well above both 50SMA ($9.13) and 200SMA ($7.45), showing strong trend. The new obesity drug retatrutide news (most powerful yet in head-to-head trials) likely lifts the entire medical device/health sensor space. Momentum continuation plays after high-volume breakouts have been our strongest pattern historically.",
+      "source": "Top Mover scan + unusual volume flag"
     }
   ],
   "closed_trades": [

@@ -1502,116 +1502,164 @@ def get_prices_batch(tickers):
 
     return prices
 
+STARTING_EQUITY = 100000.0   # paper account size
+POSITION_SIZE   = 8000.0     # fixed $ per paper trade (12 max positions x $8k = $96k)
+MAX_HOLD_DAYS   = 10         # TRADING days
+
+
+def _bday_count(d0, d1):
+    """Weekdays between two YYYY-MM-DD strings (holidays ignored)."""
+    try:
+        import numpy as np
+        return int(np.busday_count(d0, d1))
+    except Exception:
+        return 0
+
+
+def _pnl_pct(bias, entry, exit_price):
+    if not entry:
+        return 0.0
+    raw = (exit_price - entry) / entry * 100
+    return round(raw if bias == "Bullish" else -raw, 2)
+
+
+def _outcome(pnl):
+    return "WIN" if pnl > 0 else "LOSS" if pnl < 0 else "NEUTRAL"
+
+
+def _check_bar(bias, o, h, l, target, stop):
+    """Return (exit_price, reason) if a daily bar hits stop/target, else None. Stop wins ties (conservative)."""
+    if bias == "Bullish":
+        if target and o >= target: return o, "Target hit (gap)"
+        if stop and o <= stop:     return o, "Stop hit (gap)"
+        if stop and l <= stop:     return stop, "Stop hit"
+        if target and h >= target: return target, "Target hit"
+    else:
+        if target and o <= target: return o, "Target hit (gap)"
+        if stop and o >= stop:     return o, "Stop hit (gap)"
+        if stop and h >= stop:     return stop, "Stop hit"
+        if target and l <= target: return target, "Target hit"
+    return None
+
+
+def recompute_stats(portfolio):
+    """Derive every counter from closed_trades so they can never drift."""
+    closed = portfolio.get("closed_trades", [])
+    for t in closed:
+        if t.get("pnl_usd") is None:
+            t["pnl_usd"] = round((t.get("pnl_pct") or 0) / 100.0 * POSITION_SIZE, 2)
+    portfolio["total_trades"] = len(closed)
+    portfolio["wins"]   = sum(1 for t in closed if t.get("outcome") == "WIN")
+    portfolio["losses"] = sum(1 for t in closed if t.get("outcome") == "LOSS")
+    pnl_usd = round(sum(t["pnl_usd"] for t in closed), 2)
+    portfolio["starting_equity"] = STARTING_EQUITY
+    portfolio["position_size"]   = POSITION_SIZE
+    portfolio["total_pnl_usd"]   = pnl_usd
+    # portfolio-level return on the paper account (NOT a sum of per-trade percentages)
+    portfolio["total_pnl_pct"]   = round(pnl_usd / STARTING_EQUITY * 100, 2)
+
+
+def update_spy_benchmark(portfolio, bars=None):
+    """SPY buy-and-hold return since the portfolio's start date."""
+    try:
+        d = (bars or _yf_batch(["SPY"], period="1y")).get("SPY")
+        if d is None or len(d) < 2:
+            return
+        start = portfolio.get("start_date", "")
+        closes = d["Close"]
+        base = None
+        for idx, v in closes.items():
+            if str(idx)[:10] >= start:
+                base = float(v); break
+        if base:
+            portfolio["spy_return_pct"] = round((float(closes.iloc[-1]) / base - 1) * 100, 2)
+    except Exception as e:
+        print("SPY benchmark failed: " + str(e))
+
+
 def update_portfolio(portfolio, swing_trades, current_prices):
-    today        = now_et().strftime("%Y-%m-%d")
+    now        = now_et()
+    today      = now.strftime("%Y-%m-%d")
     closed_today = []
     still_open   = []
-    MAX_HOLD_DAYS = 10
 
-    for pos in portfolio.get("open_positions", []):
+    open_pos = portfolio.get("open_positions", [])
+    tickers = [p["ticker"] for p in open_pos]
+    bars_map = _yf_batch(tickers + ["SPY"], period="3mo") if tickers else {}
+    update_spy_benchmark(portfolio, bars_map if "SPY" in bars_map else None)
+
+    for pos in open_pos:
         ticker     = pos["ticker"]
-        current    = current_prices.get(ticker)
         bias       = pos.get("bias", "Bullish")
         target     = float(pos.get("price_target", 0) or 0)
         stop       = float(pos.get("invalidation_price", 0) or 0)
+        current    = current_prices.get(ticker)
         entry      = float(pos.get("entry_price", current or 0) or 0)
         entry_date = pos.get("entry_date", today)
-        try:
-            days_held = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(entry_date, "%Y-%m-%d")).days
-        except:
-            days_held = 0
-
-        closed = False
+        days_held  = _bday_count(entry_date, today)
         result = None
 
-        if current is None:
-            # Use fast FMP/yfinance fetch — no AV rate limit delay
-            price = get_price_fast(ticker)
-            if price and price > 0:
-                current = price
-                current_prices[ticker] = current
-                print("  " + ticker + ": fast fetch $" + str(current))
-
-        if current is None:
-            if days_held >= MAX_HOLD_DAYS:
-                # One last attempt with a fresh individual fetch before giving up
-                print("  " + ticker + ": retrying price fetch for expiry...")
-                price = get_price_fast(ticker)
-                if price and price > 0:
-                    current = price
-                    current_prices[ticker] = current
-                    print("  " + ticker + ": expiry retry got $" + str(current))
-                else:
-                    print("  " + ticker + ": price unavailable at expiry, closing at entry ($" + str(entry) + ")")
-                    current = entry
-                    result = {"outcome": "NEUTRAL", "exit_price": entry, "pnl_pct": 0.0, "exit_date": today, "reason": "10-day expiry (no exit price)"}
-                    closed = True
-            else:
-                print("  " + ticker + ": no price day " + str(days_held) + " keeping open")
-                still_open.append(pos)
-                continue
-
-        if current is not None:
-            print("  Checking " + ticker + ": $" + str(current) + " target=$" + str(target) + " stop=$" + str(stop) + " day=" + str(days_held))
-
-        if bias == "Bullish":
-            if target and current is not None and current >= target:
-                pnl = round(((current - entry) / entry) * 100, 2) if entry else 0
-                result = {"outcome": "WIN", "exit_price": current, "pnl_pct": pnl, "exit_date": today, "reason": "Target hit"}
-                closed = True
-                print("  " + ticker + " TARGET HIT WIN " + str(pnl) + "%")
-            elif stop and current is not None and current <= stop:
-                pnl = round(((current - entry) / entry) * 100, 2) if entry else 0
-                result = {"outcome": "LOSS", "exit_price": current, "pnl_pct": pnl, "exit_date": today, "reason": "Stop hit"}
-                closed = True
-                print("  " + ticker + " STOP HIT LOSS " + str(pnl) + "%")
+        df = bars_map.get(ticker)
+        if df is not None and entry:
+            # Walk every completed daily bar AFTER the entry day using real highs/lows
+            k = 0
+            for idx, row in df.iterrows():
+                bd = str(idx)[:10]
+                if bd <= entry_date:
+                    continue
+                k += 1
+                try:
+                    o, h, l, c = float(row["Open"]), float(row["High"]), float(row["Low"]), float(row["Close"])
+                except Exception:
+                    continue
+                hit = _check_bar(bias, o, h, l, target, stop)
+                if hit:
+                    px, reason = hit
+                    pnl = _pnl_pct(bias, entry, px)
+                    result = {"outcome": _outcome(pnl), "exit_price": round(px, 2), "pnl_pct": pnl, "exit_date": bd, "reason": reason}
+                    break
+                if k >= MAX_HOLD_DAYS:
+                    pnl = _pnl_pct(bias, entry, c)
+                    result = {"outcome": _outcome(pnl), "exit_price": round(c, 2), "pnl_pct": pnl, "exit_date": bd, "reason": "10-day expiry"}
+                    break
+            days_held = max(days_held, k) if k else days_held
+            print("  Checked %s over %d bars: %s" % (ticker, k, result["reason"] if result else "still open"))
+        elif current is not None and entry:
+            # Fallback (no OHLC available): single snapshot check
+            print("  Checking %s (snapshot only): $%s target=$%s stop=$%s day=%s" % (ticker, current, target, stop, days_held))
+            hit = _check_bar(bias, current, current, current, target, stop)
+            if hit:
+                pnl = _pnl_pct(bias, entry, hit[0])
+                result = {"outcome": _outcome(pnl), "exit_price": hit[0], "pnl_pct": pnl, "exit_date": today, "reason": hit[1]}
             elif days_held >= MAX_HOLD_DAYS:
-                pnl = round(((current - entry) / entry) * 100, 2) if (current is not None and entry) else None
-                outcome = "WIN" if (pnl is not None and pnl > 0) else "LOSS" if (pnl is not None and pnl < 0) else "NEUTRAL"
-                result = {"outcome": outcome, "exit_price": current if current is not None else entry, "pnl_pct": pnl, "exit_date": today, "reason": "10-day expiry"}
-                closed = True
-                print("  " + ticker + " EXPIRED " + outcome + " " + str(pnl) + "%")
+                pnl = _pnl_pct(bias, entry, current)
+                result = {"outcome": _outcome(pnl), "exit_price": current, "pnl_pct": pnl, "exit_date": today, "reason": "10-day expiry"}
         else:
-            if target and current is not None and current <= target:
-                pnl = round(((entry - current) / entry) * 100, 2) if entry else 0
-                result = {"outcome": "WIN", "exit_price": current, "pnl_pct": pnl, "exit_date": today, "reason": "Target hit"}
-                closed = True
-                print("  " + ticker + " TARGET HIT WIN " + str(pnl) + "%")
-            elif stop and current is not None and current >= stop:
-                pnl = round(((entry - current) / entry) * 100, 2) if entry else 0
-                result = {"outcome": "LOSS", "exit_price": current, "pnl_pct": pnl, "exit_date": today, "reason": "Stop hit"}
-                closed = True
-                print("  " + ticker + " STOP HIT LOSS " + str(pnl) + "%")
-            elif days_held >= MAX_HOLD_DAYS:
-                pnl = round(((entry - current) / entry) * 100, 2) if (current is not None and entry) else None
-                outcome = "WIN" if (pnl is not None and pnl > 0) else "LOSS" if (pnl is not None and pnl < 0) else "NEUTRAL"
-                result = {"outcome": outcome, "exit_price": current if current is not None else entry, "pnl_pct": pnl, "exit_date": today, "reason": "10-day expiry"}
-                closed = True
-                print("  " + ticker + " EXPIRED " + outcome + " " + str(pnl) + "%")
+            print("  " + ticker + ": no price data, keeping open (day " + str(days_held) + ")")
 
-        if closed and result:
-            # Sanity-cap P&L at ±50% — anything beyond that is likely a data/entry error
-            if result.get("pnl_pct") is not None and abs(result["pnl_pct"]) > 50:
-                print("  WARNING: P&L " + str(result["pnl_pct"]) + "% for " + ticker + " seems wrong (entry=" + str(entry) + "), capping at ±50%")
+        if result:
+            if abs(result["pnl_pct"]) > 50:
+                print("  WARNING: P&L " + str(result["pnl_pct"]) + "% for " + ticker + " seems wrong, capping at +/-50%")
                 result["pnl_pct"] = max(-50.0, min(50.0, result["pnl_pct"]))
+            result["pnl_usd"] = round(result["pnl_pct"] / 100.0 * POSITION_SIZE, 2)
+            print("  %s CLOSED %s %s%% (%s)" % (ticker, result["outcome"], result["pnl_pct"], result["reason"]))
             closed_trade = {**pos, **result, "days_held": days_held}
             portfolio["closed_trades"].append(closed_trade)
-            portfolio["total_trades"] = portfolio.get("total_trades", 0) + 1
-            if result["outcome"] == "WIN":
-                portfolio["wins"] = portfolio.get("wins", 0) + 1
-            elif result["outcome"] == "LOSS":
-                portfolio["losses"] = portfolio.get("losses", 0) + 1
-            portfolio["total_pnl_pct"] = round(portfolio.get("total_pnl_pct", 0.0) + (result["pnl_pct"] or 0), 2)
             closed_today.append(closed_trade)
-        elif not closed:
+        else:
             still_open.append(pos)
 
     portfolio["open_positions"] = still_open
 
     MAX_POSITIONS = 12
-    existing_tickers     = set(p["ticker"] for p in portfolio["open_positions"])
-    closed_today_tickers = set(c["ticker"] for c in closed_today)
+    existing_tickers = set(p["ticker"] for p in portfolio["open_positions"])
+    # block re-entry on anything that closed today, including in an EARLIER run today
+    closed_today_tickers = set(c["ticker"] for c in portfolio.get("closed_trades", []) if c.get("exit_date") == today)
     blocked = existing_tickers | closed_today_tickers
+
+    if now.weekday() >= 5:
+        print("Weekend: no new paper entries")
+        swing_trades = []
 
     for trade in swing_trades:
         if len(portfolio["open_positions"]) >= MAX_POSITIONS:
@@ -1622,52 +1670,38 @@ def update_portfolio(portfolio, swing_trades, current_prices):
             if ticker in closed_today_tickers:
                 print("Skipping " + ticker + " closed today")
             continue
-        midpoint = float(trade.get("entry_midpoint", 0) or 0)
-        if not midpoint:
-            try:
-                zone = trade.get("entry_zone", "")
-                nums = []
-                for x in zone.replace("-", " ").split():
-                    try: nums.append(float(x.replace("$","").replace(",","").strip()))
-                    except: pass
-                midpoint = round(sum(nums)/len(nums), 2) if nums else float(trade.get("current_price", 0) or 0)
-            except:
-                midpoint = float(trade.get("current_price", 0) or 0)
-        if midpoint <= 0:
-            continue
-
-        # Sanity check: verify midpoint is within 10% of live price
-        # Catches cases where Claude hallucinates a wrong entry price
-        live_price = current_prices.get(ticker, 0)
-        if live_price <= 0:
-            print("  Skipping " + ticker + ": no live price to verify entry")
-            continue
-        if live_price > 0:
-            deviation = abs(midpoint - live_price) / live_price
-            if deviation > 0.10:
-                print("  WARNING: " + ticker + " midpoint $" + str(midpoint) +
-                      " is " + str(round(deviation*100,1)) + "% from live $" + str(live_price) +
-                      " — using live price instead")
-                midpoint = live_price
-
-        # Only open bullish positions
-        if trade.get("bias","Bullish").lower() != "bullish":
+        if trade.get("bias", "Bullish").lower() != "bullish":
             print("Skipping bearish trade (bullish-only policy): " + ticker)
+            continue
+        live_price = float(current_prices.get(ticker, 0) or 0)
+        if live_price <= 0:
+            print("  Skipping " + ticker + ": no live price to fill at")
+            continue
+        # Fill at the live price (what a real order would get), not the midpoint of Claude's zone
+        target = float(trade.get("price_target", 0) or 0)
+        stop   = float(trade.get("invalidation_price", 0) or 0)
+        if stop and stop >= live_price:
+            print("  Skipping " + ticker + ": stop $" + str(stop) + " is not below live $" + str(live_price))
+            continue
+        if target and target <= live_price:
+            print("  Skipping " + ticker + ": target $" + str(target) + " is not above live $" + str(live_price))
             continue
         new_pos = {
             "ticker":             ticker,
             "entry_date":         today,
-            "entry_price":        midpoint,
-            "price_target":       float(trade.get("price_target", 0) or 0),
-            "invalidation_price": float(trade.get("invalidation_price", 0) or 0),
-            "bias":               trade.get("bias", "Bullish"),
+            "entry_price":        round(live_price, 2),
+            "price_target":       target,
+            "invalidation_price": stop,
+            "bias":               "Bullish",
             "thesis":             trade.get("thesis", ""),
             "source":             trade.get("source", ""),
+            "position_size":      POSITION_SIZE,
         }
         portfolio["open_positions"].append(new_pos)
         blocked.add(ticker)
-        print("Opened: " + ticker + " @ $" + str(midpoint) + " target=$" + str(new_pos["price_target"]) + " stop=$" + str(new_pos["invalidation_price"]))
+        print("Opened: " + ticker + " @ $" + str(live_price) + " target=$" + str(target) + " stop=$" + str(stop))
 
+    recompute_stats(portfolio)
     return portfolio, closed_today
 
 def build_portfolio_section(portfolio, closed_today):

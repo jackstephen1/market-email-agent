@@ -478,6 +478,43 @@ svg.equity { width: 100%; display: block; }
 .status-banner{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;border:1px solid var(--border)}
 .status-banner.warn{background:var(--amber-dim);color:var(--amber);border-color:var(--amber)}
 .status-banner.bad{background:var(--red-dim);color:var(--red);border-color:var(--red)}
+
+/* POLISH_START — interactivity layer */
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes needleIn { from { transform: rotate(-90deg); } }
+.page.active { animation: pageIn .25s ease-out; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.rise { opacity: 0; animation: riseIn .45s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 45ms); }
+.tile, .watch-item, .swing-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.tile:hover, .watch-item:hover, .swing-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.22); border-color: var(--accent); }
+.watch-item { cursor: default; }
+.nav-tab { transition: color .15s ease, background .15s ease; }
+.theme-btn { background: none; border: 1px solid var(--border); color: var(--fg); border-radius: 999px; width: 30px; height: 30px; cursor: pointer; font-size: 14px; margin: 0 8px; flex: 0 0 auto; transition: transform .2s ease, border-color .15s ease; }
+.theme-btn:hover { transform: rotate(20deg) scale(1.08); border-color: var(--accent); }
+.tape-wrap { overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface); }
+.tape { display: flex; width: max-content; animation: tape 55s linear infinite; }
+.tape-wrap:hover .tape { animation-play-state: paused; }
+.tape-item { display: inline-flex; gap: 8px; align-items: baseline; padding: 7px 18px; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.tape-item b { font-family: var(--font-body); font-weight: 700; color: var(--fg); }
+.gauge { display: block; margin: 8px auto 0; }
+.gauge .needle { transform-origin: 60px 58px; animation: needleIn 1.1s cubic-bezier(.2,.8,.2,1); }
+.mood { font-size: 22px; display: inline-block; margin-right: 6px; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.pos-row { cursor: pointer; transition: background .15s ease; }
+.pos-row:hover { background: var(--surface2); }
+.pos-row .chev { display: inline-block; margin-left: 6px; color: var(--fg-dim); transition: transform .2s ease; }
+.pos-row.open .chev { transform: rotate(90deg); }
+.pos-table .pos-detail td { text-align: left !important; background: var(--surface2); padding: 12px 16px; font-size: 12px; color: var(--fg-dim); line-height: 1.6; }
+.range { position: relative; height: 6px; border-radius: 3px; margin: 7px 0 2px; background: linear-gradient(90deg, var(--red) 0 var(--e), var(--green) var(--e) 100%); opacity: .85; min-width: 110px; }
+.range i { position: absolute; top: -3px; left: var(--e); width: 3px; height: 12px; background: var(--fg); border-radius: 2px; transform: translateX(-50%); }
+.range-lbl { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--fg-dim); min-width: 110px; }
+.kbd-hint { font-size: 10px; color: var(--fg-muted); text-align: center; padding: 18px 0 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .page.active, .tape, .mood, .gauge .needle { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .tile, .watch-item, .swing-card { transition: none; }
+}
+/* POLISH_END */
 </style>
 
 <!-- ═══════════════════════════════════════════ DATA ═══════════════════════════════════════════ -->
@@ -1074,7 +1111,10 @@ function drawEquity() {
   let cum = 0;
   const points = [{ x: 0, y: 0, label: PORTFOLIO_DATA.start_date || '' }];
   closed.forEach((t, i) => {
-    cum += parseFloat(t.pnl_pct || 0);
+    // account return: $ P&L on a fixed-size paper account (matches the Total P&L tile)
+    const eq = parseFloat(PORTFOLIO_DATA.starting_equity) || 100000, ps = parseFloat(PORTFOLIO_DATA.position_size) || 8000;
+    const usd = (t.pnl_usd !== undefined && t.pnl_usd !== null) ? parseFloat(t.pnl_usd) : parseFloat(t.pnl_pct || 0) / 100 * ps;
+    cum += usd / eq * 100;
     points.push({ x: i + 1, y: parseFloat(cum.toFixed(2)), label: t.exit_date || '' });
   });
 
@@ -1380,4 +1420,132 @@ function showStatusBanner() {
   el.style.display = 'block';
 }
 renderAll();
+
+// ════════ POLISH LAYER (all optional — page works without it) ════════
+(function () {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const safe = fn => { try { fn(); } catch (e) { console.warn('polish:', e); } };
+
+  // 1. Count-up on headline numbers
+  function countUp(el) {
+    const txt = el.textContent.trim();
+    const m = txt.match(/^([^\d\-+.]*)([+\-]?\d[\d,]*\.?\d*)(.*)$/);
+    if (!m || reduce) return;
+    const target = parseFloat(m[2].replace(/,/g, ''));
+    if (!isFinite(target)) return;
+    const dec = (m[2].split('.')[1] || '').length, hasPlus = m[2][0] === '+', comma = m[2].includes(',');
+    const t0 = performance.now(), dur = 800;
+    (function tick(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = target * e;
+      let out = Math.abs(v).toFixed(dec);
+      if (comma) out = Number(out).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      el.textContent = m[1] + (v < 0 ? '-' : hasPlus ? '+' : '') + out + m[3];
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = txt;
+    })(t0);
+  }
+
+  // 2. Staggered entrance for the cards on a page
+  function animatePage(id) {
+    const page = document.getElementById('page-' + id); if (!page) return;
+    let i = 0;
+    page.querySelectorAll('.tile, .watch-item, .swing-card, .card, .sentiment-banner, .macro-grid > *').forEach(el => {
+      el.classList.remove('rise'); void el.offsetWidth;
+      el.style.setProperty('--i', Math.min(i++, 14)); el.classList.add('rise');
+    });
+    page.querySelectorAll('.tile-val, .sentiment-score-num').forEach(countUp);
+  }
+
+  // 3. Fear & Greed gauge + mood emoji
+  safe(function () {
+    const fg = MARKET_DATA.fear_greed;
+    const first = document.querySelector('#sentiment-tiles .tile');
+    if (first && typeof fg === 'number' && isFinite(fg)) {
+      const v = Math.max(0, Math.min(100, fg)), ang = -90 + v * 1.8;
+      first.insertAdjacentHTML('beforeend', `
+        <svg class="gauge" width="120" height="68" viewBox="0 0 120 68" role="img" aria-label="Fear and Greed gauge at ${v}">
+          <path d="M10 58 A50 50 0 0 1 110 58" fill="none" stroke="var(--red)" stroke-width="8" stroke-dasharray="52 400" stroke-linecap="round"/>
+          <path d="M10 58 A50 50 0 0 1 110 58" fill="none" stroke="var(--amber)" stroke-width="8" stroke-dasharray="52 400" stroke-dashoffset="-52"/>
+          <path d="M10 58 A50 50 0 0 1 110 58" fill="none" stroke="var(--green)" stroke-width="8" stroke-dasharray="52 400" stroke-dashoffset="-104" stroke-linecap="round"/>
+          <g class="needle" style="transform:rotate(${ang}deg)"><line x1="60" y1="58" x2="60" y2="18" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/></g>
+          <circle cx="60" cy="58" r="4" fill="var(--fg)"/>
+        </svg>`);
+    }
+    const sc = document.querySelector('.sentiment-score-block');
+    if (sc && typeof MARKET_DATA.sentiment_score === 'number') {
+      let s10 = MARKET_DATA.sentiment_score; if (s10 > 10) s10 /= 10;
+      const mood = s10 <= 2 ? '😱' : s10 <= 4 ? '😟' : s10 <= 6 ? '😐' : s10 <= 8 ? '🙂' : '🤩';
+      sc.insertAdjacentHTML('afterbegin', '<span class="mood" aria-hidden="true">' + mood + '</span>');
+    }
+  });
+
+  // 4. Scrolling ticker tape
+  safe(function () {
+    const nav = document.querySelector('.nav'); if (!nav || document.getElementById('tape')) return;
+    const src = [].concat(MARKET_DATA.watchlist || [], MARKET_DATA.top_gainers || [], MARKET_DATA.top_losers || [])
+      .filter(w => w && w.ticker && typeof w.price === 'number' && typeof w.change_pct === 'number');
+    if (src.length < 3) return;
+    const seen = new Set(), items = src.filter(w => !seen.has(w.ticker) && seen.add(w.ticker));
+    const html = items.map(w => {
+      const up = w.change_pct >= 0, c = up ? 'var(--green)' : 'var(--red)';
+      return `<span class="tape-item"><b>${esc(w.ticker)}</b>${w.price.toFixed(2)}<span style="color:${c}">${up ? '▲' : '▼'} ${Math.abs(w.change_pct).toFixed(2)}%</span></span>`;
+    }).join('');
+    nav.insertAdjacentHTML('afterend', `<div class="tape-wrap" id="tape" aria-hidden="true"><div class="tape">${html}${html}</div></div>`);
+  });
+
+  // 5. Open positions: stop→target range bar + click-to-expand thesis
+  safe(function () {
+    const rows = PORTFOLIO_DATA.open_positions || [];
+    document.querySelectorAll('#open-table tbody tr').forEach((tr, i) => {
+      const r = rows[i]; if (!r || tr.children.length < 6) return;
+      tr.classList.add('pos-row');
+      const e = +r.entry_price, t = +r.price_target, s = +r.invalidation_price;
+      const cell = tr.children[0];
+      if (e && t && s && t !== s) {
+        const pe = Math.max(0, Math.min(100, (e - s) / (t - s) * 100));
+        cell.insertAdjacentHTML('beforeend',
+          `<div class="range" style="--e:${pe}%"><i></i></div><div class="range-lbl"><span>${((s / e - 1) * 100).toFixed(1)}%</span><span>+${((t / e - 1) * 100).toFixed(1)}%</span></div>`);
+      }
+      cell.firstElementChild.insertAdjacentHTML('afterend', '<span class="chev">›</span>');
+      tr.addEventListener('click', () => {
+        const nxt = tr.nextElementSibling;
+        if (nxt && nxt.classList.contains('pos-detail')) { nxt.remove(); tr.classList.remove('open'); return; }
+        const d = document.createElement('tr'); d.className = 'pos-detail';
+        d.innerHTML = '<td colspan="6"><b style="color:var(--fg)">Thesis</b><br>' + esc(r.thesis || 'No thesis recorded.') +
+          (r.source ? '<br><span style="color:var(--fg-muted)">Source: ' + esc(r.source) + '</span>' : '') + '</td>';
+        tr.after(d); tr.classList.add('open');
+      });
+    });
+  });
+
+  // 6. Theme toggle (remembers choice when storage is available)
+  safe(function () {
+    const nav = document.querySelector('.nav'); if (!nav || document.getElementById('theme-btn')) return;
+    const root = document.documentElement;
+    const get = () => { try { return localStorage.getItem('pulse-theme'); } catch (e) { return null; } };
+    const set = v => { try { localStorage.setItem('pulse-theme', v); } catch (e) {} };
+    const saved = get(); if (saved) root.setAttribute('data-theme', saved);
+    const b = document.createElement('button'); b.id = 'theme-btn'; b.className = 'theme-btn'; b.title = 'Toggle light / dark'; b.setAttribute('aria-label', 'Toggle theme');
+    const dark = () => root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+    const paint = () => { b.textContent = dark() ? '☀️' : '🌙'; };
+    b.onclick = () => { const n = dark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); set(n); paint(); if (document.getElementById('page-portfolio').classList.contains('active')) safe(drawEquity); };
+    paint(); nav.appendChild(b);
+  });
+
+  // 7. Keyboard: 1–6 switch tabs
+  const order = ['market', 'swings', 'portfolio', 'macro', 'backtest', 'news'];
+  document.addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test((ev.target || {}).tagName || '')) return;
+    const n = parseInt(ev.key, 10);
+    if (n >= 1 && n <= order.length) showPage(order[n - 1]);
+  });
+  safe(function () {
+    const last = document.querySelector('#page-news .container');
+    document.querySelectorAll('.page .container').forEach(c => { if (!c.querySelector('.kbd-hint') && c.parentElement.id === 'page-market') c.insertAdjacentHTML('beforeend', '<div class="kbd-hint">Tip: press 1–6 to jump between tabs · hover the ticker tape to pause it</div>'); });
+  });
+
+  // hook page switches + first paint
+  const _show = window.showPage;
+  window.showPage = function (id) { _show(id); safe(() => animatePage(id)); };
+  safe(() => animatePage('market'));
+})();
 </script>

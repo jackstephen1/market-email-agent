@@ -1,16 +1,6 @@
 {
   "open_positions": [
     {
-      "ticker": "SQQQ",
-      "entry_date": "2026-12-03",
-      "entry_price": 42.25,
-      "price_target": 47.5,
-      "invalidation_price": 40.0,
-      "bias": "Bullish",
-      "thesis": "SQQQ is our highest conviction prior winner (+23.85% target hit in 3 days). QQQ is weakening with NVDA -3.0% today on subpoena news and GOOGL -2.78% today. The AI rally stall, combined with congressional chip scrutiny and Extreme Fear at 13, sets up another leg of tech selling. Tight stop given our prior -7.85% loss on SQQQ \u2014 disciplined risk management is key.",
-      "source": "Watchlist + Prior Win Pattern"
-    },
-    {
       "ticker": "RGTZ",
       "entry_date": "2026-12-05",
       "entry_price": 14.2,
@@ -21,44 +11,24 @@
       "source": "Top Mover Scan + Volume Signal"
     },
     {
-      "ticker": "SLV",
-      "entry_date": "2026-12-06",
-      "entry_price": 41.4,
-      "price_target": 44.5,
-      "invalidation_price": 39.8,
+      "ticker": "CHWY",
+      "entry_date": "2026-12-10",
+      "entry_price": 25.35,
+      "price_target": 28.5,
+      "invalidation_price": 23.8,
       "bias": "Bullish",
-      "thesis": "SLV gained 0.46% today while equities sold off hard, showing classic safe-haven relative strength vs SPY outperformance of nearly 2%. This mirrors our prior SLV winning trade (+9.07%). With Extreme Fear at 8, 10Y yields at 5.08% creating stagflation anxiety, and crypto crashing, precious metals are the go-to flight-to-quality trade. Silver benefits from both monetary fear and industrial demand tailwinds.",
-      "source": "Watchlist + Prior winner pattern"
+      "thesis": "CHWY showed exceptional relative strength vs SPY today (+0.63% outperformance) on 1.7x average volume during a broad market selloff. RSI at 71 reflects strong momentum, and price is well above both the 50SMA ($20.95) and 200SMA ($22.33). In our portfolio history, relative strength plays like AAPL (+2.03% win) and SLV (+9.07% win) have been our best performers. Defensive consumer names with momentum tend to outperform in hawkish Fed environments.",
+      "source": "Growth Universe + Technical Scan"
     },
     {
-      "ticker": "ATRC",
-      "entry_date": "2026-12-06",
-      "entry_price": 65.0,
-      "price_target": 72.0,
-      "invalidation_price": 60.5,
+      "ticker": "MATW",
+      "entry_date": "2026-12-10",
+      "entry_price": 20.3,
+      "price_target": 23.0,
+      "invalidation_price": 18.9,
       "bias": "Bullish",
-      "thesis": "ATRC surged 23.89% today on 3.6x average volume, the day's top gainer with massive relative strength vs SPY (+25.39%). RSI at 67.6 is elevated but not overbought, with price well above both 50SMA ($57.32) and 200SMA ($40.54) confirming trend strength. In Extreme Fear environments, stocks showing this level of relative strength on huge volume tend to have follow-through momentum over 3-5 days as institutions chase.",
-      "source": "Top Mover scan + unusual volume flag"
-    },
-    {
-      "ticker": "MSFT",
-      "entry_date": "2026-12-08",
-      "entry_price": 454.0,
-      "price_target": 478.0,
-      "invalidation_price": 442.0,
-      "bias": "Bullish",
-      "thesis": "MSFT gained 1.9% today while QQQ fell 1.57%, showing exceptional relative strength vs SPY of nearly 3%. This mirrors our prior AAPL winning trade pattern \u2014 large-cap quality outperforming during selloffs in Extreme Fear environments. MSFT is acting as a flight-to-quality within tech, and with earnings catalysts from cloud/AI tailwinds, a reversion to its prior range near $478 is realistic over the swing timeframe.",
-      "source": "Watchlist + Relative Strength Analysis"
-    },
-    {
-      "ticker": "SENS",
-      "entry_date": "2026-12-09",
-      "entry_price": 11.85,
-      "price_target": 14.5,
-      "invalidation_price": 10.5,
-      "bias": "Bullish",
-      "thesis": "SENS exploded +27.16% today on 2.0x average volume with RSI at 69.1 \u2014 not yet overbought. Trading well above both 50SMA ($9.13) and 200SMA ($7.45), showing strong trend. The new obesity drug retatrutide news (most powerful yet in head-to-head trials) likely lifts the entire medical device/health sensor space. Momentum continuation plays after high-volume breakouts have been our strongest pattern historically.",
-      "source": "Top Mover scan + unusual volume flag"
+      "thesis": "MATW surged 22.58% today on massive 3.4x average volume, outperforming SPY by 25.48% \u2014 this is the strongest unusual volume signal in today's scan. RSI at 60.7 shows momentum without being overbought. Price is above its 50SMA ($18.95) and moving toward the 200SMA ($23.20), which serves as a natural magnet target. Our best historical win (SLV +9.07%) came from riding momentum with strong volume confirmation.",
+      "source": "Top Mover Scan"
     }
   ],
   "closed_trades": [
@@ -365,10 +335,90 @@
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
       "days_held": 9
+    },
+    {
+      "ticker": "SQQQ",
+      "entry_date": "2026-12-03",
+      "entry_price": 42.25,
+      "price_target": 47.5,
+      "invalidation_price": 40.0,
+      "bias": "Bullish",
+      "thesis": "SQQQ is our highest conviction prior winner (+23.85% target hit in 3 days). QQQ is weakening with NVDA -3.0% today on subpoena news and GOOGL -2.78% today. The AI rally stall, combined with congressional chip scrutiny and Extreme Fear at 13, sets up another leg of tech selling. Tight stop given our prior -7.85% loss on SQQQ \u2014 disciplined risk management is key.",
+      "source": "Watchlist + Prior Win Pattern",
+      "outcome": "WIN",
+      "exit_price": 49.2,
+      "pnl_pct": 16.45,
+      "exit_date": "2026-12-10",
+      "reason": "Target hit",
+      "days_held": 7
+    },
+    {
+      "ticker": "SLV",
+      "entry_date": "2026-12-06",
+      "entry_price": 41.4,
+      "price_target": 44.5,
+      "invalidation_price": 39.8,
+      "bias": "Bullish",
+      "thesis": "SLV gained 0.46% today while equities sold off hard, showing classic safe-haven relative strength vs SPY outperformance of nearly 2%. This mirrors our prior SLV winning trade (+9.07%). With Extreme Fear at 8, 10Y yields at 5.08% creating stagflation anxiety, and crypto crashing, precious metals are the go-to flight-to-quality trade. Silver benefits from both monetary fear and industrial demand tailwinds.",
+      "source": "Watchlist + Prior winner pattern",
+      "outcome": "LOSS",
+      "exit_price": 39.27,
+      "pnl_pct": -5.14,
+      "exit_date": "2026-12-10",
+      "reason": "Stop hit",
+      "days_held": 4
+    },
+    {
+      "ticker": "ATRC",
+      "entry_date": "2026-12-06",
+      "entry_price": 65.0,
+      "price_target": 72.0,
+      "invalidation_price": 60.5,
+      "bias": "Bullish",
+      "thesis": "ATRC surged 23.89% today on 3.6x average volume, the day's top gainer with massive relative strength vs SPY (+25.39%). RSI at 67.6 is elevated but not overbought, with price well above both 50SMA ($57.32) and 200SMA ($40.54) confirming trend strength. In Extreme Fear environments, stocks showing this level of relative strength on huge volume tend to have follow-through momentum over 3-5 days as institutions chase.",
+      "source": "Top Mover scan + unusual volume flag",
+      "outcome": "LOSS",
+      "exit_price": 58.98,
+      "pnl_pct": -9.26,
+      "exit_date": "2026-12-10",
+      "reason": "Stop hit",
+      "days_held": 4
+    },
+    {
+      "ticker": "MSFT",
+      "entry_date": "2026-12-08",
+      "entry_price": 454.0,
+      "price_target": 478.0,
+      "invalidation_price": 442.0,
+      "bias": "Bullish",
+      "thesis": "MSFT gained 1.9% today while QQQ fell 1.57%, showing exceptional relative strength vs SPY of nearly 3%. This mirrors our prior AAPL winning trade pattern \u2014 large-cap quality outperforming during selloffs in Extreme Fear environments. MSFT is acting as a flight-to-quality within tech, and with earnings catalysts from cloud/AI tailwinds, a reversion to its prior range near $478 is realistic over the swing timeframe.",
+      "source": "Watchlist + Relative Strength Analysis",
+      "outcome": "LOSS",
+      "exit_price": 441.6,
+      "pnl_pct": -2.73,
+      "exit_date": "2026-12-10",
+      "reason": "Stop hit",
+      "days_held": 2
+    },
+    {
+      "ticker": "SENS",
+      "entry_date": "2026-12-09",
+      "entry_price": 11.85,
+      "price_target": 14.5,
+      "invalidation_price": 10.5,
+      "bias": "Bullish",
+      "thesis": "SENS exploded +27.16% today on 2.0x average volume with RSI at 69.1 \u2014 not yet overbought. Trading well above both 50SMA ($9.13) and 200SMA ($7.45), showing strong trend. The new obesity drug retatrutide news (most powerful yet in head-to-head trials) likely lifts the entire medical device/health sensor space. Momentum continuation plays after high-volume breakouts have been our strongest pattern historically.",
+      "source": "Top Mover scan + unusual volume flag",
+      "outcome": "LOSS",
+      "exit_price": 10.41,
+      "pnl_pct": -12.15,
+      "exit_date": "2026-12-10",
+      "reason": "Stop hit",
+      "days_held": 1
     }
   ],
-  "total_trades": 19,
-  "wins": 4,
-  "losses": 8,
-  "total_pnl_pct": -29.13
+  "total_trades": 24,
+  "wins": 5,
+  "losses": 12,
+  "total_pnl_pct": -41.96
 }

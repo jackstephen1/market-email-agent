@@ -1,16 +1,6 @@
 {
   "open_positions": [
     {
-      "ticker": "RGTZ",
-      "entry_date": "2026-12-05",
-      "entry_price": 14.2,
-      "price_target": 17.5,
-      "invalidation_price": 12.9,
-      "bias": "Bullish",
-      "thesis": "RGTZ surged 22.74% today on 5.6x average volume, the highest conviction signal in the scan universe. Despite the broad market selloff, RGTZ outperformed SPY by 24.24% today, showing extreme relative strength. RSI at 39.7 is still below midline, meaning this isn't overbought despite today's move \u2014 there's room to run. The massive volume breakout on a down tape is reminiscent of our prior winning trades where unusual volume preceded multi-day continuation. Price remains well below the 50SMA at $23.22, giving significant technical upside room.",
-      "source": "Top Mover Scan + Volume Signal"
-    },
-    {
       "ticker": "CHWY",
       "entry_date": "2026-12-10",
       "entry_price": 25.35,
@@ -49,6 +39,17 @@
       "bias": "Bullish",
       "thesis": "AVAV beat earnings by 111.9% ($0.89 vs $0.42 est) and is trading on 1.7x average volume with +2.78% relative strength vs SPY today \u2014 holding up remarkably well in a broad selloff. RSI at 67.4 shows momentum without being overbought. Defense names are classic havens during macro uncertainty and rate hike cycles. Price is 18.7% above its 50SMA showing strong trend, and the earnings catalyst provides fundamental backing for continuation.",
       "source": "Growth Universe + Earnings Beat"
+    },
+    {
+      "ticker": "NVDA",
+      "entry_date": "2026-12-10",
+      "entry_price": 125.57,
+      "price_target": 138.0,
+      "invalidation_price": 116.0,
+      "bias": "Bullish",
+      "thesis": "NVDA at RSI 31.1 is officially oversold with PE of just 13.2x on 103% revenue growth \u2014 a screaming fundamental disconnect. Price is extended 33% below its 50SMA, creating conditions for a sharp mean-reversion bounce. Prior loss on NVDA was from chasing a 31% surge; this time we're buying into extreme weakness with a tight stop. Screener flagged as High-Volume quality name, and AVGO just beat earnings confirming AI chip demand is intact.",
+      "source": "Screener: High-Volume + Oversold RSI",
+      "position_size": 8000.0
     }
   ],
   "closed_trades": [
@@ -66,7 +67,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-11-17",
       "reason": "10-day expiry",
-      "days_held": 16
+      "days_held": 16,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "KRRO",
@@ -82,7 +84,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-11-17",
       "reason": "10-day expiry",
-      "days_held": 12
+      "days_held": 12,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "XLE",
@@ -98,7 +101,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-11-18",
       "reason": "10-day expiry",
-      "days_held": 10
+      "days_held": 10,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "SLV",
@@ -114,7 +118,8 @@
       "pnl_pct": -3.67,
       "exit_date": "2026-11-19",
       "reason": "Stop hit",
-      "days_held": 1
+      "days_held": 1,
+      "pnl_usd": -293.6
     },
     {
       "ticker": "UVIX",
@@ -130,7 +135,8 @@
       "pnl_pct": 36.62,
       "exit_date": "2026-11-20",
       "reason": "Target hit",
-      "days_held": 3
+      "days_held": 3,
+      "pnl_usd": 2929.6
     },
     {
       "ticker": "GOOGL",
@@ -146,7 +152,8 @@
       "pnl_pct": -2.8,
       "exit_date": "2026-11-20",
       "reason": "Stop hit",
-      "days_held": 1
+      "days_held": 1,
+      "pnl_usd": -224.0
     },
     {
       "ticker": "SQQQ",
@@ -162,7 +169,8 @@
       "pnl_pct": 23.85,
       "exit_date": "2026-11-21",
       "reason": "Target hit",
-      "days_held": 3
+      "days_held": 3,
+      "pnl_usd": 1908.0
     },
     {
       "ticker": "UVIX",
@@ -178,7 +186,8 @@
       "pnl_pct": -26.5,
       "exit_date": "2026-11-24",
       "reason": "Stop hit",
-      "days_held": 3
+      "days_held": 3,
+      "pnl_usd": -2120.0
     },
     {
       "ticker": "SOXS",
@@ -194,7 +203,8 @@
       "pnl_pct": -25.2,
       "exit_date": "2026-11-25",
       "reason": "Stop hit",
-      "days_held": 4
+      "days_held": 4,
+      "pnl_usd": -2016.0
     },
     {
       "ticker": "AAPL",
@@ -210,7 +220,8 @@
       "pnl_pct": 2.03,
       "exit_date": "2026-11-27",
       "reason": "10-day expiry",
-      "days_held": 10
+      "days_held": 10,
+      "pnl_usd": 162.4
     },
     {
       "ticker": "UVIX",
@@ -226,7 +237,8 @@
       "pnl_pct": -13.69,
       "exit_date": "2026-11-28",
       "reason": "Stop hit",
-      "days_held": 2
+      "days_held": 2,
+      "pnl_usd": -1095.2
     },
     {
       "ticker": "XLY",
@@ -242,7 +254,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-12-01",
       "reason": "10-day expiry",
-      "days_held": 12
+      "days_held": 12,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "OKTG",
@@ -258,7 +271,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-12-01",
       "reason": "10-day expiry",
-      "days_held": 12
+      "days_held": 12,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "XLE",
@@ -274,7 +288,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-12-01",
       "reason": "10-day expiry",
-      "days_held": 11
+      "days_held": 11,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "XLV",
@@ -290,7 +305,8 @@
       "pnl_pct": 0.0,
       "exit_date": "2026-12-01",
       "reason": "10-day expiry",
-      "days_held": 10
+      "days_held": 10,
+      "pnl_usd": 0.0
     },
     {
       "ticker": "SQQQ",
@@ -306,7 +322,8 @@
       "pnl_pct": -7.85,
       "exit_date": "2026-12-01",
       "reason": "Stop hit",
-      "days_held": 6
+      "days_held": 6,
+      "pnl_usd": -628.0
     },
     {
       "ticker": "NVDA",
@@ -322,7 +339,8 @@
       "pnl_pct": -13.78,
       "exit_date": "2026-12-05",
       "reason": "Stop hit",
-      "days_held": 11
+      "days_held": 11,
+      "pnl_usd": -1102.4
     },
     {
       "ticker": "SLV",
@@ -338,7 +356,8 @@
       "pnl_pct": 9.07,
       "exit_date": "2026-12-05",
       "reason": "10-day expiry",
-      "days_held": 11
+      "days_held": 11,
+      "pnl_usd": 725.6
     },
     {
       "ticker": "GOOGL",
@@ -354,7 +373,8 @@
       "pnl_pct": -7.21,
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
-      "days_held": 9
+      "days_held": 9,
+      "pnl_usd": -576.8
     },
     {
       "ticker": "SQQQ",
@@ -370,7 +390,8 @@
       "pnl_pct": 16.45,
       "exit_date": "2026-12-10",
       "reason": "Target hit",
-      "days_held": 7
+      "days_held": 7,
+      "pnl_usd": 1316.0
     },
     {
       "ticker": "SLV",
@@ -386,7 +407,8 @@
       "pnl_pct": -5.14,
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
-      "days_held": 4
+      "days_held": 4,
+      "pnl_usd": -411.2
     },
     {
       "ticker": "ATRC",
@@ -402,7 +424,8 @@
       "pnl_pct": -9.26,
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
-      "days_held": 4
+      "days_held": 4,
+      "pnl_usd": -740.8
     },
     {
       "ticker": "MSFT",
@@ -418,7 +441,8 @@
       "pnl_pct": -2.73,
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
-      "days_held": 2
+      "days_held": 2,
+      "pnl_usd": -218.4
     },
     {
       "ticker": "SENS",
@@ -434,11 +458,33 @@
       "pnl_pct": -12.15,
       "exit_date": "2026-12-10",
       "reason": "Stop hit",
-      "days_held": 1
+      "days_held": 1,
+      "pnl_usd": -972.0
+    },
+    {
+      "ticker": "RGTZ",
+      "entry_date": "2026-12-05",
+      "entry_price": 14.2,
+      "price_target": 17.5,
+      "invalidation_price": 12.9,
+      "bias": "Bullish",
+      "thesis": "RGTZ surged 22.74% today on 5.6x average volume, the highest conviction signal in the scan universe. Despite the broad market selloff, RGTZ outperformed SPY by 24.24% today, showing extreme relative strength. RSI at 39.7 is still below midline, meaning this isn't overbought despite today's move \u2014 there's room to run. The massive volume breakout on a down tape is reminiscent of our prior winning trades where unusual volume preceded multi-day continuation. Price remains well below the 50SMA at $23.22, giving significant technical upside room.",
+      "source": "Top Mover Scan + Volume Signal",
+      "outcome": "LOSS",
+      "exit_price": 12.9,
+      "pnl_pct": -9.15,
+      "exit_date": "2026-12-07",
+      "reason": "Stop hit",
+      "pnl_usd": -732.0,
+      "days_held": 3
     }
   ],
-  "total_trades": 24,
+  "total_trades": 25,
   "wins": 5,
-  "losses": 12,
-  "total_pnl_pct": -41.96
+  "losses": 13,
+  "total_pnl_pct": -4.09,
+  "spy_return_pct": -7.73,
+  "starting_equity": 100000.0,
+  "position_size": 8000.0,
+  "total_pnl_usd": -4088.8
 }

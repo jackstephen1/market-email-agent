@@ -300,11 +300,17 @@ def _yf_batch(tickers, period="1y"):
     tickers = list(dict.fromkeys(tickers))
     if not tickers:
         return out
-    try:
-        df = yf.download(tickers, period=period, interval="1d", auto_adjust=True,
-                         progress=False, group_by="ticker", threads=True)
-    except Exception as e:
-        print("yfinance batch download failed: " + str(e))
+    df = None
+    for attempt in range(4):  # Yahoo rate-limits cloud IPs: back off and retry
+        try:
+            df = yf.download(tickers, period=period, interval="1d", auto_adjust=True,
+                             progress=False, group_by="ticker", threads=False)
+            if df is not None and not df.empty:
+                break
+        except Exception as e:
+            print("yfinance batch download failed (try %d): %s" % (attempt + 1, e))
+        time.sleep(15 * (attempt + 1))
+    if df is None or df.empty:
         return out
     for t in tickers:
         try:
@@ -374,8 +380,9 @@ def get_sector_data():
     results = []
     try:
         tickers = list(sectors.keys())
-        data = yf.download(tickers, period="7d", interval="1d", progress=False, auto_adjust=True)
-        closes = data["Close"] if "Close" in data.columns else data
+        import pandas as pd
+        _b = _yf_batch(tickers, period="7d")
+        closes = pd.DataFrame({t: d["Close"] for t, d in _b.items()}).dropna(how="all") if _b else None
         if closes is not None and not closes.empty and len(closes) >= 2:
             prev = closes.iloc[-2]
             curr = closes.iloc[-1]

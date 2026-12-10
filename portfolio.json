@@ -29,6 +29,26 @@
       "bias": "Bullish",
       "thesis": "MATW surged 22.58% today on massive 3.4x average volume, outperforming SPY by 25.48% \u2014 this is the strongest unusual volume signal in today's scan. RSI at 60.7 shows momentum without being overbought. Price is above its 50SMA ($18.95) and moving toward the 200SMA ($23.20), which serves as a natural magnet target. Our best historical win (SLV +9.07%) came from riding momentum with strong volume confirmation.",
       "source": "Top Mover Scan"
+    },
+    {
+      "ticker": "SQQQ",
+      "entry_date": "2026-12-10",
+      "entry_price": 48.5,
+      "price_target": 56.0,
+      "invalidation_price": 44.5,
+      "bias": "Bullish",
+      "thesis": "SQQQ is our highest conviction prior winner (+16.45% realized). Fed just announced two more hikes, tech is the weakest sector today (-4.15%), and QQQ is breaking below key support with RSI at 40.1 \u2014 plenty of room to fall further. SQQQ shows 12.63% relative strength vs SPY today and is above both 50SMA ($41.27) and 200SMA ($45.93), confirming the bearish-on-tech trend. Momentum favors continuation as institutions de-risk.",
+      "source": "Watchlist + Prior Winner Pattern"
+    },
+    {
+      "ticker": "AVAV",
+      "entry_date": "2026-12-10",
+      "entry_price": 138.0,
+      "price_target": 152.0,
+      "invalidation_price": 131.0,
+      "bias": "Bullish",
+      "thesis": "AVAV beat earnings by 111.9% ($0.89 vs $0.42 est) and is trading on 1.7x average volume with +2.78% relative strength vs SPY today \u2014 holding up remarkably well in a broad selloff. RSI at 67.4 shows momentum without being overbought. Defense names are classic havens during macro uncertainty and rate hike cycles. Price is 18.7% above its 50SMA showing strong trend, and the earnings catalyst provides fundamental backing for continuation.",
+      "source": "Growth Universe + Earnings Beat"
     }
   ],
   "closed_trades": [

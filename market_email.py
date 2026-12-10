@@ -183,51 +183,47 @@ def get_earnings_data():
 
     # ── Step 1: Check major companies via yfinance (most reliable for big names)
     print("Checking major earnings watchlist via yfinance...")
+    n_err = 0
     for ticker in EARNINGS_WATCHLIST:
         try:
-            stk = yf.Ticker(ticker)
-            # Upcoming
-            try:
-                cal = stk.calendar
-                if isinstance(cal, dict):
-                    dates = cal.get("Earnings Date", [])
-                    if not hasattr(dates, "__iter__") or isinstance(dates, str):
-                        dates = [dates]
-                    for d in list(dates):
-                        try:
-                            dd = d.date() if hasattr(d, "date") else d
-                            if isinstance(dd, type(today)) and today <= dd <= future:
-                                upcoming.append({
-                                    "ticker": ticker,
-                                    "date": str(dd),
-                                    "eps_estimate": "N/A",
-                                    "time": "TBD"
-                                })
-                        except: pass
-            except: pass
-            # Recent
-            try:
-                hist = stk.earnings_history
-                if hist is not None and hasattr(hist, "iterrows"):
-                    for idx, row in hist.iterrows():
-                        try:
-                            rd = idx.date() if hasattr(idx, "date") else None
-                            if rd and past <= rd <= today:
-                                ea = row.get("epsActual"); ee = row.get("epsEstimate")
-                                if ea is not None and ee is not None:
-                                    ea, ee = float(ea), float(ee)
-                                    surp = round(((ea-ee)/abs(ee))*100,1) if ee!=0 else 0
-                                    recent.append({
-                                        "ticker": ticker,
-                                        "date": str(rd),
-                                        "eps_actual": round(ea,2),
-                                        "eps_estimate": round(ee,2),
-                                        "surprise_pct": surp,
-                                        "beat": ea >= ee
-                                    })
-                        except: pass
-            except: pass
-        except: pass
+            ed = yf.Ticker(ticker).get_earnings_dates(limit=12)
+            if ed is None or len(ed) == 0:
+                continue
+            for idx, row in ed.iterrows():
+                rd = idx.date() if hasattr(idx, "date") else None
+                if rd is None:
+                    continue
+                ea = row.get("Reported EPS"); ee = row.get("EPS Estimate")
+                has_actual = ea is not None and ea == ea  # NaN check
+                has_est = ee is not None and ee == ee
+                if past <= rd <= today and has_actual:
+                    ea_f = float(ea)
+                    ee_f = float(ee) if has_est else None
+                    surp = None
+                    if ee_f not in (None, 0):
+                        surp = round(((ea_f - ee_f) / abs(ee_f)) * 100, 1)
+                    recent.append({
+                        "ticker": ticker, "date": str(rd),
+                        "eps_actual": round(ea_f, 2),
+                        "eps_estimate": round(ee_f, 2) if ee_f is not None else "N/A",
+                        "surprise_pct": surp if surp is not None else 0,
+                        "beat": (ea_f >= ee_f) if ee_f is not None else True,
+                    })
+                elif today <= rd <= future and not has_actual:
+                    upcoming.append({
+                        "ticker": ticker, "date": str(rd),
+                        "eps_estimate": round(float(ee), 2) if has_est else "N/A",
+                        "time": "TBD",
+                    })
+        except Exception as e:
+            n_err += 1
+            if n_err <= 3:
+                print("  earnings error %s: %s" % (ticker, str(e)[:100]))
+            time.sleep(1)
+    # de-duplicate (one row per ticker/date)
+    recent = list({(r["ticker"], r["date"]): r for r in recent}.values())
+    upcoming = list({(u["ticker"], u["date"]): u for u in upcoming}.values())
+    print("yfinance earnings: %d recent, %d upcoming, %d errors" % (len(recent), len(upcoming), n_err))
 
     # ── Step 2: Supplement with AV calendar for anything we missed ─────────────
     try:

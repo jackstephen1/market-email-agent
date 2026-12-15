@@ -31,16 +31,6 @@
       "source": "Watchlist + Prior Winner Pattern"
     },
     {
-      "ticker": "AVAV",
-      "entry_date": "2026-12-10",
-      "entry_price": 138.0,
-      "price_target": 152.0,
-      "invalidation_price": 131.0,
-      "bias": "Bullish",
-      "thesis": "AVAV beat earnings by 111.9% ($0.89 vs $0.42 est) and is trading on 1.7x average volume with +2.78% relative strength vs SPY today \u2014 holding up remarkably well in a broad selloff. RSI at 67.4 shows momentum without being overbought. Defense names are classic havens during macro uncertainty and rate hike cycles. Price is 18.7% above its 50SMA showing strong trend, and the earnings catalyst provides fundamental backing for continuation.",
-      "source": "Growth Universe + Earnings Beat"
-    },
-    {
       "ticker": "NVDA",
       "entry_date": "2026-12-10",
       "entry_price": 125.57,
@@ -49,6 +39,28 @@
       "bias": "Bullish",
       "thesis": "NVDA at RSI 31.1 is officially oversold with PE of just 13.2x on 103% revenue growth \u2014 a screaming fundamental disconnect. Price is extended 33% below its 50SMA, creating conditions for a sharp mean-reversion bounce. Prior loss on NVDA was from chasing a 31% surge; this time we're buying into extreme weakness with a tight stop. Screener flagged as High-Volume quality name, and AVGO just beat earnings confirming AI chip demand is intact.",
       "source": "Screener: High-Volume + Oversold RSI",
+      "position_size": 8000.0
+    },
+    {
+      "ticker": "MSFT",
+      "entry_date": "2026-12-15",
+      "entry_price": 432.71,
+      "price_target": 452.0,
+      "invalidation_price": 420.0,
+      "bias": "Bullish",
+      "thesis": "MSFT RSI at 31.6 is deeply oversold \u2014 the most oversold of all mega-caps on our screen. It showed +1.23% relative strength today while still trading 14.6% below its 50SMA, creating a snapback setup. Price is approaching its 200SMA at $447.50 as a natural target. Strong earnings beat culture (CRM, ORCL, COST all beat recently) supports tech names with fundamental quality. MSFT outperformed SPY by 0.72% today showing early relative strength.",
+      "source": "Watchlist + Technicals",
+      "position_size": 8000.0
+    },
+    {
+      "ticker": "SLV",
+      "entry_date": "2026-12-15",
+      "entry_price": 38.91,
+      "price_target": 41.5,
+      "invalidation_price": 37.0,
+      "bias": "Bullish",
+      "thesis": "SLV surged 3.21% today showing the strongest relative strength on our watchlist (+2.73% vs SPY). With F&G at 5 Extreme Fear and VIX elevated at 23.91, precious metals are attracting safe-haven flows. Our prior SLV trade was a winner (+9.07%), making this a pattern we should repeat. RSI at 41.1 has room to run before overbought. Defensive sector rotation (XLRE +1.03%, XLU +0.81%) confirms risk-off flows that benefit silver.",
+      "source": "Watchlist + Prior Winner Pattern",
       "position_size": 8000.0
     }
   ],
@@ -477,14 +489,31 @@
       "reason": "Stop hit",
       "pnl_usd": -732.0,
       "days_held": 3
+    },
+    {
+      "ticker": "AVAV",
+      "entry_date": "2026-12-10",
+      "entry_price": 138.0,
+      "price_target": 152.0,
+      "invalidation_price": 131.0,
+      "bias": "Bullish",
+      "thesis": "AVAV beat earnings by 111.9% ($0.89 vs $0.42 est) and is trading on 1.7x average volume with +2.78% relative strength vs SPY today \u2014 holding up remarkably well in a broad selloff. RSI at 67.4 shows momentum without being overbought. Defense names are classic havens during macro uncertainty and rate hike cycles. Price is 18.7% above its 50SMA showing strong trend, and the earnings catalyst provides fundamental backing for continuation.",
+      "source": "Growth Universe + Earnings Beat",
+      "outcome": "LOSS",
+      "exit_price": 131.0,
+      "pnl_pct": -5.07,
+      "exit_date": "2026-12-14",
+      "reason": "Stop hit",
+      "pnl_usd": -405.6,
+      "days_held": 3
     }
   ],
-  "total_trades": 25,
+  "total_trades": 26,
   "wins": 5,
-  "losses": 13,
-  "total_pnl_pct": -4.09,
-  "spy_return_pct": -7.08,
+  "losses": 14,
+  "total_pnl_pct": -4.49,
+  "spy_return_pct": -7.44,
   "starting_equity": 100000.0,
   "position_size": 8000.0,
-  "total_pnl_usd": -4088.8
+  "total_pnl_usd": -4494.4
 }

@@ -11,16 +11,6 @@
       "source": "Growth Universe + Technical Scan"
     },
     {
-      "ticker": "MATW",
-      "entry_date": "2026-12-10",
-      "entry_price": 20.3,
-      "price_target": 23.0,
-      "invalidation_price": 18.9,
-      "bias": "Bullish",
-      "thesis": "MATW surged 22.58% today on massive 3.4x average volume, outperforming SPY by 25.48% \u2014 this is the strongest unusual volume signal in today's scan. RSI at 60.7 shows momentum without being overbought. Price is above its 50SMA ($18.95) and moving toward the 200SMA ($23.20), which serves as a natural magnet target. Our best historical win (SLV +9.07%) came from riding momentum with strong volume confirmation.",
-      "source": "Top Mover Scan"
-    },
-    {
       "ticker": "SLV",
       "entry_date": "2026-12-15",
       "entry_price": 38.91,
@@ -29,17 +19,6 @@
       "bias": "Bullish",
       "thesis": "SLV surged 3.21% today showing the strongest relative strength on our watchlist (+2.73% vs SPY). With F&G at 5 Extreme Fear and VIX elevated at 23.91, precious metals are attracting safe-haven flows. Our prior SLV trade was a winner (+9.07%), making this a pattern we should repeat. RSI at 41.1 has room to run before overbought. Defensive sector rotation (XLRE +1.03%, XLU +0.81%) confirms risk-off flows that benefit silver.",
       "source": "Watchlist + Prior Winner Pattern",
-      "position_size": 8000.0
-    },
-    {
-      "ticker": "MSFT",
-      "entry_date": "2026-12-17",
-      "entry_price": 439.2,
-      "price_target": 460.0,
-      "invalidation_price": 424.0,
-      "bias": "Bullish",
-      "thesis": "MSFT RSI at 37.2 is near oversold with today's 4.0% bounce showing relative strength vs SPY (+0.7%). Trading 12.6% below its 50SMA creates a mean-reversion setup. AI cyberattack news drives enterprise security spend which benefits Azure. The 200SMA at $447.73 provides a realistic intermediate target. Prior MSFT loss was a stop-out during broad selloff \u2014 this time entering closer to support with tighter risk.",
-      "source": "Watchlist + Screener",
       "position_size": 8000.0
     }
   ],
@@ -556,14 +535,49 @@
       "reason": "Stop hit (gap)",
       "pnl_usd": -695.2,
       "days_held": 1
+    },
+    {
+      "ticker": "MATW",
+      "entry_date": "2026-12-10",
+      "entry_price": 20.3,
+      "price_target": 23.0,
+      "invalidation_price": 18.9,
+      "bias": "Bullish",
+      "thesis": "MATW surged 22.58% today on massive 3.4x average volume, outperforming SPY by 25.48% \u2014 this is the strongest unusual volume signal in today's scan. RSI at 60.7 shows momentum without being overbought. Price is above its 50SMA ($18.95) and moving toward the 200SMA ($23.20), which serves as a natural magnet target. Our best historical win (SLV +9.07%) came from riding momentum with strong volume confirmation.",
+      "source": "Top Mover Scan",
+      "outcome": "LOSS",
+      "exit_price": 18.9,
+      "pnl_pct": -6.9,
+      "exit_date": "2026-12-22",
+      "reason": "Stop hit",
+      "pnl_usd": -552.0,
+      "days_held": 8
+    },
+    {
+      "ticker": "MSFT",
+      "entry_date": "2026-12-17",
+      "entry_price": 439.2,
+      "price_target": 460.0,
+      "invalidation_price": 424.0,
+      "bias": "Bullish",
+      "thesis": "MSFT RSI at 37.2 is near oversold with today's 4.0% bounce showing relative strength vs SPY (+0.7%). Trading 12.6% below its 50SMA creates a mean-reversion setup. AI cyberattack news drives enterprise security spend which benefits Azure. The 200SMA at $447.73 provides a realistic intermediate target. Prior MSFT loss was a stop-out during broad selloff \u2014 this time entering closer to support with tighter risk.",
+      "source": "Watchlist + Screener",
+      "position_size": 8000.0,
+      "outcome": "WIN",
+      "exit_price": 460.55,
+      "pnl_pct": 4.86,
+      "exit_date": "2026-12-21",
+      "reason": "Target hit (gap)",
+      "pnl_usd": 388.8,
+      "days_held": 3
     }
   ],
-  "total_trades": 30,
-  "wins": 6,
-  "losses": 17,
-  "total_pnl_pct": -5.29,
-  "spy_return_pct": -5.64,
+  "total_trades": 32,
+  "wins": 7,
+  "losses": 18,
+  "total_pnl_pct": -5.46,
+  "spy_return_pct": -4.78,
   "starting_equity": 100000.0,
   "position_size": 8000.0,
-  "total_pnl_usd": -5292.8
+  "total_pnl_usd": -5456.0
 }

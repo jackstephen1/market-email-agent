@@ -9,17 +9,6 @@
       "bias": "Bullish",
       "thesis": "CHWY showed exceptional relative strength vs SPY today (+0.63% outperformance) on 1.7x average volume during a broad market selloff. RSI at 71 reflects strong momentum, and price is well above both the 50SMA ($20.95) and 200SMA ($22.33). In our portfolio history, relative strength plays like AAPL (+2.03% win) and SLV (+9.07% win) have been our best performers. Defensive consumer names with momentum tend to outperform in hawkish Fed environments.",
       "source": "Growth Universe + Technical Scan"
-    },
-    {
-      "ticker": "SLV",
-      "entry_date": "2026-12-15",
-      "entry_price": 38.91,
-      "price_target": 41.5,
-      "invalidation_price": 37.0,
-      "bias": "Bullish",
-      "thesis": "SLV surged 3.21% today showing the strongest relative strength on our watchlist (+2.73% vs SPY). With F&G at 5 Extreme Fear and VIX elevated at 23.91, precious metals are attracting safe-haven flows. Our prior SLV trade was a winner (+9.07%), making this a pattern we should repeat. RSI at 41.1 has room to run before overbought. Defensive sector rotation (XLRE +1.03%, XLU +0.81%) confirms risk-off flows that benefit silver.",
-      "source": "Watchlist + Prior Winner Pattern",
-      "position_size": 8000.0
     }
   ],
   "closed_trades": [
@@ -570,14 +559,32 @@
       "reason": "Target hit (gap)",
       "pnl_usd": 388.8,
       "days_held": 3
+    },
+    {
+      "ticker": "SLV",
+      "entry_date": "2026-12-15",
+      "entry_price": 38.91,
+      "price_target": 41.5,
+      "invalidation_price": 37.0,
+      "bias": "Bullish",
+      "thesis": "SLV surged 3.21% today showing the strongest relative strength on our watchlist (+2.73% vs SPY). With F&G at 5 Extreme Fear and VIX elevated at 23.91, precious metals are attracting safe-haven flows. Our prior SLV trade was a winner (+9.07%), making this a pattern we should repeat. RSI at 41.1 has room to run before overbought. Defensive sector rotation (XLRE +1.03%, XLU +0.81%) confirms risk-off flows that benefit silver.",
+      "source": "Watchlist + Prior Winner Pattern",
+      "position_size": 8000.0,
+      "outcome": "LOSS",
+      "exit_price": 36.74,
+      "pnl_pct": -5.58,
+      "exit_date": "2026-12-23",
+      "reason": "Stop hit (gap)",
+      "pnl_usd": -446.4,
+      "days_held": 6
     }
   ],
-  "total_trades": 32,
+  "total_trades": 33,
   "wins": 7,
-  "losses": 18,
-  "total_pnl_pct": -5.46,
-  "spy_return_pct": -4.78,
+  "losses": 19,
+  "total_pnl_pct": -5.9,
+  "spy_return_pct": -3.96,
   "starting_equity": 100000.0,
   "position_size": 8000.0,
-  "total_pnl_usd": -5456.0
+  "total_pnl_usd": -5902.4
 }

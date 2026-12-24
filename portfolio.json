@@ -1,16 +1,5 @@
 {
-  "open_positions": [
-    {
-      "ticker": "CHWY",
-      "entry_date": "2026-12-10",
-      "entry_price": 25.35,
-      "price_target": 28.5,
-      "invalidation_price": 23.8,
-      "bias": "Bullish",
-      "thesis": "CHWY showed exceptional relative strength vs SPY today (+0.63% outperformance) on 1.7x average volume during a broad market selloff. RSI at 71 reflects strong momentum, and price is well above both the 50SMA ($20.95) and 200SMA ($22.33). In our portfolio history, relative strength plays like AAPL (+2.03% win) and SLV (+9.07% win) have been our best performers. Defensive consumer names with momentum tend to outperform in hawkish Fed environments.",
-      "source": "Growth Universe + Technical Scan"
-    }
-  ],
+  "open_positions": [],
   "closed_trades": [
     {
       "ticker": "XLV",
@@ -577,14 +566,31 @@
       "reason": "Stop hit (gap)",
       "pnl_usd": -446.4,
       "days_held": 6
+    },
+    {
+      "ticker": "CHWY",
+      "entry_date": "2026-12-10",
+      "entry_price": 25.35,
+      "price_target": 28.5,
+      "invalidation_price": 23.8,
+      "bias": "Bullish",
+      "thesis": "CHWY showed exceptional relative strength vs SPY today (+0.63% outperformance) on 1.7x average volume during a broad market selloff. RSI at 71 reflects strong momentum, and price is well above both the 50SMA ($20.95) and 200SMA ($22.33). In our portfolio history, relative strength plays like AAPL (+2.03% win) and SLV (+9.07% win) have been our best performers. Defensive consumer names with momentum tend to outperform in hawkish Fed environments.",
+      "source": "Growth Universe + Technical Scan",
+      "outcome": "WIN",
+      "exit_price": 26.86,
+      "pnl_pct": 5.96,
+      "exit_date": "2026-12-24",
+      "reason": "10-day expiry",
+      "pnl_usd": 476.8,
+      "days_held": 10
     }
   ],
-  "total_trades": 33,
-  "wins": 7,
+  "total_trades": 34,
+  "wins": 8,
   "losses": 19,
-  "total_pnl_pct": -5.9,
-  "spy_return_pct": -3.96,
+  "total_pnl_pct": -5.43,
+  "spy_return_pct": -3.72,
   "starting_equity": 100000.0,
   "position_size": 8000.0,
-  "total_pnl_usd": -5902.4
+  "total_pnl_usd": -5425.6
 }
